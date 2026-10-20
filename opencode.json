@@ -8,8 +8,10 @@
   ],
   "compaction": {
     "auto": true,
-    "prune": true,
-    "reserved": 65536
+    "buffer": 65536,
+    "keep": {
+      "tokens": 15000
+    }
   },
   "mcp": {
     "appstore-connect": {
