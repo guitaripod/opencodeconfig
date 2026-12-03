@@ -14,36 +14,41 @@
     }
   },
   "mcp": {
-    "appstore-connect": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@pofky/asc-mcp"
-      ],
-      "enabled": true,
-      "timeout": 30000,
-      "environment": {
-        "ASC_KEY_ID": "DSS2FFU68G",
-        "ASC_ISSUER_ID": "a5ebdab5-0ceb-463c-8151-195b902f117b",
-        "ASC_PRIVATE_KEY_PATH": "{env:HOME}/.appstoreconnect/private_keys/AuthKey_DSS2FFU68G.p8"
+    "servers": {
+      "appstore-connect": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@pofky/asc-mcp"
+        ],
+        "timeout": {
+          "startup": 30000
+        },
+        "environment": {
+          "ASC_KEY_ID": "DSS2FFU68G",
+          "ASC_ISSUER_ID": "a5ebdab5-0ceb-463c-8151-195b902f117b",
+          "ASC_PRIVATE_KEY_PATH": "{env:HOME}/.appstoreconnect/private_keys/AuthKey_DSS2FFU68G.p8"
+        },
+        "pool": true
+      },
+      "flyr": {
+        "type": "local",
+        "command": [
+          "flyr",
+          "mcp"
+        ],
+        "pool": true
+      },
+      "lightpanda": {
+        "type": "local",
+        "command": [
+          "lightpanda",
+          "mcp"
+        ],
+        "pool": true,
+        "disabled": true
       }
-    },
-    "flyr": {
-      "type": "local",
-      "command": [
-        "flyr",
-        "mcp"
-      ],
-      "enabled": true
-    },
-    "lightpanda": {
-      "type": "local",
-      "command": [
-        "lightpanda",
-        "mcp"
-      ],
-      "enabled": true
     }
   },
   "provider": {
